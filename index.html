@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astha & Divyansh - Our Love Story 💖</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Ambient Particle & Effects Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Custom Romantic Heart Cursor -->
+  <div id="cursor-heart">💖</div>
+  <div id="cursor-trail"></div>
+
+  <!-- Ambient Floating Music Player -->
+  <div id="music-player" class="music-player-widget">
+    <div class="music-vinyl-wrapper" id="vinyl-btn">
+      <div class="vinyl-record" id="vinyl-disc">
+        <div class="vinyl-center">💖</div>
+      </div>
+    </div>
+    <div class="music-info">
+      <div class="music-song-title">Dhun</div>
+      <div class="music-artist">Arijit Singh (Saiyaara)</div>
+      <div class="music-equalizer" id="equalizer">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+    <div class="music-controls">
+      <button id="play-pause-btn" class="icon-btn" title="Play/Pause">
+        <svg id="play-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="pause-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="hidden"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </button>
+      <button id="mute-btn" class="icon-btn" title="Mute/Unmute">
+        <svg id="volume-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        <svg id="mute-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="hidden"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+      </button>
+      <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.7">
+    </div>
+  </div>
+
+  <!-- Audio Source -->
+  <audio id="bg-music" src="assets/music/Dhun Saiyaara 128 Kbps.mp3" loop preload="auto"></audio>
+
+  <!-- LOCK SCREEN -->
+  <div id="lock-screen" class="lock-screen-overlay">
+    <div class="lock-card glass-panel">
+      <div class="lock-header">
+        <div class="heart-pulse-icon">💖</div>
+        <h2>For My Favorite Person</h2>
+        <p class="lock-subtitle">Enter Our Secret Passcode</p>
+      </div>
+
+      <!-- Dots Display -->
+      <div class="passcode-dots" id="passcode-dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <!-- Error Message Banner -->
+      <div class="lock-error hidden" id="lock-error">
+        <span class="broken-heart">💔</span>
+        <p>Oops... That's not our number ❤️</p>
+      </div>
+
+      <!-- Keypad -->
+      <div class="numeric-keypad">
+        <button class="key-btn" data-val="1">1</button>
+        <button class="key-btn" data-val="2">2</button>
+        <button class="key-btn" data-val="3">3</button>
+        <button class="key-btn" data-val="4">4</button>
+        <button class="key-btn" data-val="5">5</button>
+        <button class="key-btn" data-val="6">6</button>
+        <button class="key-btn" data-val="7">7</button>
+        <button class="key-btn" data-val="8">8</button>
+        <button class="key-btn" data-val="9">9</button>
+        <button class="key-btn special-btn" id="clear-btn">CLR</button>
+        <button class="key-btn" data-val="0">0</button>
+        <button class="key-btn special-btn" id="del-btn">⌫</button>
+      </div>
+
+      <div class="lock-hint">
+        <p>Hint: A special date we hold close to our hearts ✨</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN STORYBOOK WEBSITE -->
+  <main id="main-content" class="main-container hidden-locked">
+
+    <!-- HERO HEADER -->
+    <section class="hero-section" id="hero">
+      <div class="hero-floating-elements">
+        <div class="floating-cloud cloud-1"></div>
+        <div class="floating-cloud cloud-2"></div>
+        <div class="star-sparkle star-1">✨</div>
+        <div class="star-sparkle star-2">💖</div>
+        <div class="interactive-moon" id="interactive-moon" title="Click to summon stars! 🌙">🌙</div>
+      </div>
+
+      <div class="hero-content">
+        <div class="badge-pill glow-effect">National Girlfriend Day • August 1st</div>
+        <h1 class="hero-title animate-title">
+          Happy Girlfriend Day,<br><span class="highlight-text">Astha ❤️</span>
+        </h1>
+        <p class="hero-subtitle" id="hero-typing-text"></p>
+        
+        <div class="hero-scroll-indicator">
+          <span>Scroll down to open our story</span>
+          <div class="scroll-arrow">↓</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: OUR BEGINNING -->
+    <section class="storybook-chapter" id="chapter-1">
+      <div class="chapter-badge">Chapter 1</div>
+      <h2 class="chapter-title">Our Beginning</h2>
+      
+      <div class="story-card glass-panel tilt-card">
+        <div class="card-date-stamp">9 February 2025</div>
+        <h3 class="story-card-heading">The day everything became more beautiful.</h3>
+        <p class="story-text">
+          Some moments change the course of our lives quietly, like a gentle breeze turning into a melody. 
+          On February 9th, 2025, my world gained a soft, rosy glow. That was the day you walked into my heart, 
+          and suddenly every ordinary day started feeling magical.
+        </p>
+        <div class="memory-ribbon">
+          <span>✨ "You brought color into my world when I didn't even know it was monochrome."</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: THE GIRL WHO CHANGED MY LIFE -->
+    <section class="storybook-chapter" id="chapter-2">
+      <div class="chapter-badge">Chapter 2</div>
+      <h2 class="chapter-title">The Girl Who Changed My Life</h2>
+      <p class="chapter-subtitle">Every mood, every smile, every quiet moment of yours is my favorite picture.</p>
+
+      <div class="solo-photos-grid">
+        <div class="polaroid-card tilt-card" data-tilt>
+          <div class="polaroid-img-wrapper">
+            <img src="assets/images/astha1.jpeg" alt="Astha smiling" loading="lazy" referrerPolicy="no-referrer" onerror="handleImgError(this)">
+          </div>
+          <div class="polaroid-caption">"You make ordinary days beautiful."</div>
+        </div>
+
+        <div class="polaroid-card tilt-card" data-tilt>
+          <div class="polaroid-img-wrapper">
+            <img src="assets/images/astha2.jpeg" alt="Astha in cafe" loading="lazy" referrerPolicy="no-referrer" onerror="handleImgError(this)">
+          </div>
+          <div class="polaroid-caption">"My favorite smile."</div>
+        </div>
+
+        <div class="polaroid-card tilt-card" data-tilt>
+          <div class="polaroid-img-wrapper">
+            <img src="assets/images/astha3.jpeg" alt="Astha portrait" loading="lazy" referrerPolicy="no-referrer" onerror="handleImgError(this)">
+          </div>
+          <div class="polaroid-caption">"My peace & my safe place."</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: US ❤️ -->
+    <section class="storybook-chapter" id="chapter-3">
+      <div class="chapter-badge">Chapter 3</div>
+      <h2 class="chapter-title">Us ❤️</h2>
+      <p class="chapter-subtitle">Click any polaroid to zoom into our sweet memory.</p>
+
+      <div class="pinterest-masonry-gallery" id="masonry-gallery">
+        <!-- Dynamically Populated Gallery -->
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: OUR BEAUTIFUL JOURNEY -->
+    <section class="storybook-chapter" id="chapter-4">
+      <div class="chapter-badge">Chapter 4</div>
+      <h2 class="chapter-title">Our Beautiful Journey</h2>
+
+      <div class="horizontal-timeline-wrapper">
+        <div class="timeline-track">
+          <div class="timeline-item active-node">
+            <div class="timeline-node">💖</div>
+            <div class="timeline-card glass-panel">
+              <span class="timeline-date">9 Feb 2025</span>
+              <h4>The Spark</h4>
+              <p>Where our beautiful love story officially began.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-node">✨</div>
+            <div class="timeline-card glass-panel">
+              <span class="timeline-date">Late Night Calls</span>
+              <h4>Endless Conversations</h4>
+              <p>Talking until midnight turned into dawn, sharing every little secret.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-node">☕</div>
+            <div class="timeline-card glass-panel">
+              <span class="timeline-date">Cozy Moments</span>
+              <h4>Unforgettable Dates</h4>
+              <p>Simple coffee dates, shared laughter, and peaceful smiles.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-node">🌹</div>
+            <div class="timeline-card glass-panel">
+              <span class="timeline-date">Today</span>
+              <h4>Girlfriend Day</h4>
+              <p>Celebrating you, my love, today and for every tomorrow.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: TIME TOGETHER -->
+    <section class="storybook-chapter" id="chapter-5">
+      <div class="chapter-badge">Chapter 5</div>
+      <h2 class="chapter-title">Time Together</h2>
+      <p class="chapter-subtitle">Counting every second since my heart became yours</p>
+
+      <div class="time-counter-wrapper glass-panel">
+        <div class="counter-grid">
+          <div class="counter-box">
+            <span class="counter-number" id="count-years">00</span>
+            <span class="counter-label">Years</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-number" id="count-months">00</span>
+            <span class="counter-label">Months</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-number" id="count-days">00</span>
+            <span class="counter-label">Days</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-number" id="count-hours">00</span>
+            <span class="counter-label">Hours</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-number" id="count-minutes">00</span>
+            <span class="counter-label">Minutes</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-number" id="count-seconds">00</span>
+            <span class="counter-label">Seconds</span>
+          </div>
+        </div>
+        <div class="counter-footer-tag">Since February 9, 2025 • Divyansh ❤️ Astha</div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: 30 REASONS I LOVE YOU -->
+    <section class="storybook-chapter" id="chapter-6">
+      <div class="chapter-badge">Chapter 6</div>
+      <h2 class="chapter-title">30 Reasons I Love You</h2>
+      <p class="chapter-subtitle">Tap any card to flip and discover a reason why you're my world.</p>
+
+      <div class="cards-header-action">
+        <button id="shuffle-reasons-btn" class="mag-btn secondary-btn">🔀 Shuffle Cards</button>
+      </div>
+
+      <div class="reasons-grid" id="reasons-grid">
+        <!-- Dynamically rendered 30 flip cards -->
+      </div>
+    </section>
+
+    <!-- CHAPTER 7: MEMORY JAR -->
+    <section class="storybook-chapter" id="chapter-7">
+      <div class="chapter-badge">Chapter 7</div>
+      <h2 class="chapter-title">Memory Jar</h2>
+      <p class="chapter-subtitle">Tap the glass jar to pull out a folded note from our memory stash!</p>
+
+      <div class="memory-jar-container">
+        <div class="glass-jar" id="memory-jar-btn">
+          <div class="jar-lid"></div>
+          <div class="jar-body">
+            <div class="jar-label">Memories of Us 💖</div>
+            <div class="jar-notes-inside">
+              <span class="paper-note note-pink">💌</span>
+              <span class="paper-note note-yellow">✨</span>
+              <span class="paper-note note-lavender">🌸</span>
+              <span class="paper-note note-peach">💖</span>
+              <span class="paper-note note-cream">🎀</span>
+            </div>
+          </div>
+        </div>
+        <div class="jar-instruction">Click the Jar to pick a memory! 💌</div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8: LOVE LETTERS -->
+    <section class="storybook-chapter" id="chapter-8">
+      <div class="chapter-badge">Chapter 8</div>
+      <h2 class="chapter-title">Love Letters</h2>
+      <p class="chapter-subtitle">Sealed with wax & heartfelt devotion. Pick an envelope to read.</p>
+
+      <div class="envelopes-wrapper">
+        <div class="envelope-card glass-panel" data-letter="1">
+          <div class="wax-seal">💖</div>
+          <h3>To My Favorite Smile</h3>
+          <p class="envelope-snippet">"The way you light up when you smile..."</p>
+          <button class="mag-btn open-letter-btn">Open Letter ✉️</button>
+        </div>
+
+        <div class="envelope-card glass-panel" data-letter="2">
+          <div class="wax-seal">🌹</div>
+          <h3>My Safe Haven</h3>
+          <p class="envelope-snippet">"Whenever life feels overwhelming..."</p>
+          <button class="mag-btn open-letter-btn">Open Letter ✉️</button>
+        </div>
+
+        <div class="envelope-card glass-panel" data-letter="3">
+          <div class="wax-seal">✨</div>
+          <h3>A Promise For Tomorrow</h3>
+          <p class="envelope-snippet">"No matter how many seasons pass..."</p>
+          <button class="mag-btn open-letter-btn">Open Letter ✉️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 9: CUTE QUIZ -->
+    <section class="storybook-chapter" id="chapter-9">
+      <div class="chapter-badge">Chapter 9</div>
+      <h2 class="chapter-title">Cute Relationship Quiz</h2>
+      <p class="chapter-subtitle">Let's see how well you know our little relationship secrets! 😉</p>
+
+      <div class="quiz-container glass-panel" id="quiz-container">
+        <!-- Quiz Steps rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- CHAPTER 10: PLAYLIST -->
+    <section class="storybook-chapter" id="chapter-10">
+      <div class="chapter-badge">Chapter 10</div>
+      <h2 class="chapter-title">Our Anthem</h2>
+
+      <div class="song-card glass-panel">
+        <div class="song-visual">
+          <div class="vinyl-display">🎶</div>
+        </div>
+        <div class="song-details">
+          <h3>"Dhun" by Arijit Singh</h3>
+          <p class="song-movie">Movie: Saiyaara</p>
+          <div class="song-lyric-quote">
+            "Every melody reminds me of your laughter..."
+          </div>
+          <button class="mag-btn primary-btn" id="playlist-play-btn">▶️ Play Our Song</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 11: THE FINAL SURPRISE GIFT BOX -->
+    <section class="storybook-chapter final-chapter" id="final-surprise">
+      <div class="chapter-badge">Final Chapter</div>
+      <h2 class="chapter-title">A Special Surprise For You</h2>
+      <p class="chapter-subtitle">Untie the ribbon and open your Girlfriend Day gift box 🎁</p>
+
+      <div class="gift-box-wrapper">
+        <div class="gift-box" id="gift-box">
+          <div class="gift-lid">
+            <div class="gift-bow">🎀</div>
+          </div>
+          <div class="gift-body">
+            <div class="gift-ribbon-v"></div>
+            <div class="gift-ribbon-h"></div>
+            <div class="gift-tag">For Astha ❤️</div>
+          </div>
+        </div>
+        <button id="open-box-btn" class="mag-btn glow-btn">Untie Ribbon & Open Box 💖</button>
+      </div>
+
+      <!-- Reveal Letter Container (Initially Hidden) -->
+      <div id="final-letter-reveal" class="final-letter-card glass-panel hidden">
+        <div class="letter-top-hearts">💖 ✨ 🌸 ✨ 💖</div>
+        <h2 class="letter-greeting">Dear Astha,</h2>
+        <div class="letter-body-content">
+          <p>Thank you for making every ordinary day feel magical.</p>
+          <p>Every laugh, every smile, every memory, became my favorite because they were with you.</p>
+          <p>These last months have given me countless reasons to smile, and I hope this little website reminds you how deeply loved you are.</p>
+          <p>No matter how many years pass, I promise I'll always choose you, again and again.</p>
+          <p class="letter-closing">Happy Girlfriend Day ❤️</p>
+          <p class="letter-signature">Forever Yours,<br><strong>Divyansh ❤️</strong></p>
+        </div>
+
+        <div class="infinity-section">
+          <div class="infinity-symbol">∞</div>
+          <div class="forever-names">Divyansh ❤️ Astha</div>
+          <div class="forever-date">09 February 2025 • Forever</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <p>Crafted with endless love by Divyansh for Astha ❤️</p>
+      <p class="footer-hint">Tip: Press 'H' for Heart Rain, 'A' for a Secret Note, or Double Click anywhere! ✨</p>
+    </footer>
+
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="modal-overlay hidden">
+    <div class="modal-content glass-panel">
+      <button class="close-modal" id="close-lightbox">&times;</button>
+      <img id="lightbox-img" src="" alt="Full view" referrerPolicy="no-referrer">
+      <p id="lightbox-caption" class="lightbox-caption-text"></p>
+    </div>
+  </div>
+
+  <!-- MEMORY NOTE MODAL -->
+  <div id="memory-modal" class="modal-overlay hidden">
+    <div class="modal-content paper-modal glass-panel">
+      <button class="close-modal" id="close-memory">&times;</button>
+      <div class="paper-unfold-header">💌 Memory Unfolded</div>
+      <div id="memory-text" class="handwritten-text"></div>
+    </div>
+  </div>
+
+  <!-- LOVE LETTER MODAL -->
+  <div id="letter-modal" class="modal-overlay hidden">
+    <div class="modal-content letter-modal-panel glass-panel">
+      <button class="close-modal" id="close-letter">&times;</button>
+      <div id="letter-title" class="letter-modal-title"></div>
+      <div id="letter-content" class="handwritten-letter-text"></div>
+    </div>
+  </div>
+
+  <!-- ASTHA EASTER EGG MODAL ('A' KEY) -->
+  <div id="astha-easter-modal" class="modal-overlay hidden">
+    <div class="modal-content glass-panel easter-modal">
+      <button class="close-modal" id="close-easter">&times;</button>
+      <div class="easter-heart">💖</div>
+      <h2>A Secret Message For Astha</h2>
+      <p class="handwritten-text">
+        You pressed 'A', and just like that, my heart skipped a beat thinking about you! 
+        You are the brightest star in my sky, Astha. Never forget how loved you are! ✨
+      </p>
+    </div>
+  </div>
+
+  <!-- KONAMI CODE SECRET LOVE PAGE OVERLAY -->
+  <div id="konami-modal" class="modal-overlay hidden">
+    <div class="modal-content glass-panel golden-modal">
+      <button class="close-modal" id="close-konami">&times;</button>
+      <div class="golden-crown">👑💖</div>
+      <h2>Golden Secret Unlocked!</h2>
+      <p class="golden-subtext">You found the secret love cheat code!</p>
+      <div class="golden-quote handwritten-text">
+        "In a universe of billions of people, finding you was the greatest magic of my lifetime. You are my jackpot, my luxury, and my forever love."
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="./script.js"></script>
+</body>
+</html>
