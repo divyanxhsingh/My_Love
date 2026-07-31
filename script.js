@@ -171,6 +171,7 @@ function initCursor() {
   if (!heart) return;
 
   document.addEventListener("mousemove", (e) => {
+    heart.style.opacity = "1";
     heart.style.left = e.clientX + "px";
     heart.style.top = e.clientY + "px";
 
